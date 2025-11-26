@@ -1,0 +1,14 @@
+{% extends "layout.html" %}
+{% block content %}
+<h1>Editar Producto</h1>
+<form action="{{ url_for('edit', product_id=product['id']) }}" method="post">
+  <div class="mb-2">
+    <input class="form-control" name="name" value="{{ product['name'] }}" required>
+  </div>
+  <div class="mb-2">
+    <input class="form-control" name="price" value="{{ "%.2f"|format(product['price']) }}" required>
+  </div>
+  <button class="btn btn-primary">Guardar</button>
+  <a class="btn btn-secondary" href="{{ url_for('index') }}">Cancelar</a>
+</form>
+{% endblock %}

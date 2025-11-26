@@ -1,0 +1,40 @@
+{% extends "layout.html" %}
+{% block content %}
+<h1>Productos</h1>
+
+<div class="row">
+  <div class="col-md-6">
+    <h5>Agregar producto</h5>
+    <form action="{{ url_for('add') }}" method="post">
+      <div class="mb-2">
+        <input class="form-control" name="name" placeholder="Nombre" required>
+      </div>
+      <div class="mb-2">
+        <input class="form-control" name="price" placeholder="Precio" required>
+      </div>
+      <button class="btn btn-primary">Agregar</button>
+    </form>
+  </div>
+  <div class="col-md-6">
+    <h5>Lista</h5>
+    <table class="table table-striped">
+      <thead>
+        <tr><th>ID</th><th>Nombre</th><th>Precio</th><th>Acciones</th></tr>
+      </thead>
+      <tbody>
+        {% for p in products %}
+        <tr>
+          <td>{{ p['id'] }}</td>
+          <td>{{ p['name'] }}</td>
+          <td>{{ "%.2f"|format(p['price']) }}</td>
+          <td>
+            <a class="btn btn-sm btn-secondary" href="{{ url_for('edit', product_id=p['id']) }}">Editar</a>
+            <a class="btn btn-sm btn-danger" href="{{ url_for('delete', product_id=p['id']) }}" onclick="return confirm('Eliminar?')">Eliminar</a>
+          </td>
+        </tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  </div>
+</div>
+{% endblock %}

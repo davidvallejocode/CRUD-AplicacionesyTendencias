@@ -1,0 +1,18 @@
+{% extends "layout.html" %}
+{% block content %}
+<h1>XML - Árbol (representación)</h1>
+<p>Vista basada en registros actuales (id, name, price).</p>
+
+<ul class="list-group">
+  {% for p in products %}
+  <li class="list-group-item">
+    <strong>{{ p.id }} - {{ p.name }}</strong>
+    <ul>
+      <li>price: {{ "%.2f"|format(p.price) }}</li>
+    </ul>
+  </li>
+  {% else %}
+  <li class="list-group-item">No hay productos</li>
+  {% endfor %}
+</ul>
+{% endblock %}

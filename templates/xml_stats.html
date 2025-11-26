@@ -1,0 +1,19 @@
+{% extends "layout.html" %}
+{% block content %}
+<h1>Estadísticas XML / Productos</h1>
+<p>Total (suma de precios): <strong>{{ "%.2f"|format(total) }}</strong></p>
+
+<table class="table table-bordered">
+  <thead><tr><th>ID</th><th>Nombre</th><th>Precio</th><th>% sobre total</th></tr></thead>
+  <tbody>
+    {% for s in stats %}
+    <tr>
+      <td>{{ s.id }}</td>
+      <td>{{ s.name }}</td>
+      <td>{{ "%.2f"|format(s.price) }}</td>
+      <td>{{ "%.2f"|format(s.percent) }}%</td>
+    </tr>
+    {% endfor %}
+  </tbody>
+</table>
+{% endblock %}
