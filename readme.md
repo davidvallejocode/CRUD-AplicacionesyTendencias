@@ -7,3 +7,5 @@
 ## Ejecutar local
 1. Crear entorno (opcional)
 2. Instalar dependencias:
+    -pip install -r requirements.txt
+

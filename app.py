@@ -84,7 +84,7 @@ def delete(product_id):
     conn.close()
     return redirect(url_for('index'))
 
-# ---------------- XML / Reports ----------------
+# ---------------- XML / Reportes ----------------
 def products_to_list():
     conn = get_db_connection()
     rows = conn.execute("SELECT id, name, price FROM product ORDER BY id").fetchall()
@@ -98,7 +98,6 @@ def dict_list_to_xml(dict_list, root_name='products', item_name='product'):
         for k, v in d.items():
             child = ET.SubElement(item, k)
             child.text = str(v)
-    # pretty print
     rough = ET.tostring(root, 'utf-8')
     reparsed = minidom.parseString(rough)
     return reparsed.toprettyxml(indent="  ")
@@ -111,25 +110,20 @@ def xml_view():
 
 @app.route('/xml_tree')
 def xml_tree_view():
-    # show tree as nested list
     products = products_to_list()
     xml_str = dict_list_to_xml(products)
-    # parse to element for traversal
     root = ET.fromstring(xml_str)
-    # build a simple nested Python structure
     def node_to_dict(node):
         children = []
         for c in node:
             children.append({c.tag: node_to_dict(c) if list(c) else c.text})
         return children or node.text
-    # but we can just render from products list in template
     return render_template('xml_tree.html', products=products)
 
 @app.route('/xml_stats')
 def xml_stats():
     products = products_to_list()
     total = sum(p['price'] for p in products)
-    # avoid division by zero
     stats = []
     for p in products:
         percent = (p['price'] / total * 100) if total > 0 else 0
@@ -150,16 +144,13 @@ def download_xml():
     buf.seek(0)
     return send_file(buf, as_attachment=True, download_name='products.xml', mimetype='application/xml')
 
-# Optional: endpoint that accepts JSON and returns XML (simple)
 @app.route('/json_to_xml', methods=['POST'])
 def json_to_xml_endpoint():
     try:
         payload = request.get_json(force=True)
     except:
         return {"error": "invalid json"}, 400
-    # expect list of dicts
     if isinstance(payload, dict):
-        # convert single dict to list
         payload = [payload]
     xml_str = dict_list_to_xml(payload)
     return app.response_class(xml_str, mimetype='application/xml')
